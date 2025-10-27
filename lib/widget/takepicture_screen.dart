@@ -43,7 +43,9 @@ class TakePictureScreenState extends State<TakePictureScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Take a picture - Febrian Arka Samudra - 2341720066')),
+      appBar: AppBar(
+          title:
+              const Text('Take a picture - Febrian Arka Samudra - 2341720066')),
       // You must wait until the controller is initialized before displaying the
       // camera preview. Use a FutureBuilder to display a loading spinner until the
       // controller has finished initializing.

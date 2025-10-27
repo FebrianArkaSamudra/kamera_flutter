@@ -1,115 +1,50 @@
-# Camera and Photo Filter App
+# Flutter Camera — Lab 1 & Practical Assignment
 
-This Flutter application demonstrates the use of camera functionality and photo filtering capabilities. Users can take photos and apply color filters to them.
+This repository combines the Lab 1 (camera) example with a photo filter feature.
+The README provides instructions to run the app, a short explanation of async and annotations used, and references to the GIF files showing the lab results.
 
-## Features
 
-1. Camera Capture
-   - Access device camera
-   - Preview camera feed
-   - Capture photos
-   
-2. Photo Filtering
-   - Apply color filters to captured photos
-   - Interactive carousel of filter options
-   - Real-time filter preview
+## Brief Explanation: async and Annotations
 
-## Code Explanation
+- async/await:
+  - Camera initialization involves asynchronous operations such as availableCameras() and controller.initialize().
+  Use await to pause execution until these complete before building the UI.
+  - Example:
+    ```dart
+    Future<void> main() async {
+      WidgetsFlutterBinding.ensureInitialized();
+      final cameras = await availableCameras();
+      final firstCamera = cameras.first;
+      runApp(MyApp(camera: firstCamera));
+    }
+    ```
 
-### Understanding `async` in Practical 1
+- Anotasi (`@immutable`, `@override`):
+  - @immutable indicates that a class should not be mutable; all its fields must be final.
+  - @override signifies that a method overrides a superclass implementation, helping detect potential errors.
 
-The `async` keyword in the `main()` function is essential because:
+## How the Filter Feature Works
 
-```dart
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  final cameras = await availableCameras();
-  final firstCamera = cameras.first;
-  // ...
-}
-```
+- FilterPhotoScreen displays a photo (from a file path) with a FilterSelector widget at the bottom.
 
-1. `async` allows the use of `await` inside the function
-2. It's necessary because `availableCameras()` returns a Future - it takes time to check and get permission for camera access
-3. We need to wait for the camera list before starting the app, as the camera is required for the first screen
+- FilterSelector uses a PageController with viewportFraction to create a horizontally scrollable carousel.
 
-### Understanding Annotations
+- Each FilterItem shows a colored circle as a preview. When selected, FilterSelector triggers the onFilterChanged callback to apply a color overlay to the photo.
 
-#### `@immutable`
+## Troubleshooting
 
-The `@immutable` annotation (used in FilterSelector, FilterItem, etc.) indicates that:
-1. The class and its fields cannot be changed after initialization
-2. All instance fields must be `final`
-3. Helps enforce immutability at compile time
-4. Improves performance by allowing Flutter to optimize rendering
+- If the filter preview shows a placeholder or cross icon, ensure lib/widget/filter_item.dart uses a local color preview, it has been updated to avoid using network images.
 
-Example:
-```dart
-@immutable
-class FilterItem extends StatelessWidget {
-  final Color color;  // Must be final due to @immutable
-  final VoidCallback? onFilterSelected;
-  
-  const FilterItem({
-    super.key,
-    required this.color,
-    this.onFilterSelected,
-  });
-}
-```
+- CameraX-related crashes when closing the screen often stem from the native plugin trying to access a display from an invalid context, check the native stack trace if it occurs.
 
-#### `@override`
+## Output Images
 
-The `@override` annotation:
-1. Indicates that a method is intentionally overriding a method from a superclass
-2. Helps catch errors if the superclass method signature changes
-3. Makes code more readable by explicitly showing inheritance
+- `img/Lab1.gif`
 
-Example:
-```dart
-@override
-Widget build(BuildContext context) {
-  return GestureDetector(
-    onTap: onFilterSelected,
-    child: AspectRatio(
-      aspectRatio: 1.0,
-      child: // ...
-    ),
-  );
-}
-```
+![alt text](img/Lab1.gif)
 
-## Application Flow
+- `img/PracticalAssignment.gif`
 
-1. App starts and initializes camera
-2. User sees camera preview screen
-3. User takes a photo
-4. App navigates to filter screen
-5. User can apply and preview different color filters
-6. User can save or retake photo
+![alt text](img/PracticalAssignment.gif)
 
-## Setup and Running
 
-1. Ensure Flutter is installed and set up
-2. Clone this repository
-3. Run:
-   ```bash
-   flutter pub get
-   flutter run
-   ```
-
-## Screenshots
-
-[Screenshots will be added after running the application]
-
-## Requirements
-
-- Flutter SDK
-- Android Studio / XCode
-- Physical device or emulator with camera support
-
-## Dependencies
-
-- camera: ^0.11.2+1
-- path_provider: ^2.1.5
-- path: ^1.9.1

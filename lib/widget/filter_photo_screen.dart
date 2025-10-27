@@ -17,10 +17,15 @@ class FilterPhotoScreen extends StatefulWidget {
 class _FilterPhotoScreenState extends State<FilterPhotoScreen> {
   final _filters = [
     Colors.white,
-    ...List.generate(
-      Colors.primaries.length,
-      (index) => Colors.primaries[(index * 4) % Colors.primaries.length],
-    )
+    Colors.orangeAccent,
+    Colors.redAccent,
+    Colors.purpleAccent,
+    Colors.blueAccent,
+    Colors.teal,
+    Colors.greenAccent,
+    Colors.brown,
+    Colors.grey,
+    Colors.deepPurple,
   ];
 
   final _filterColor = ValueNotifier<Color>(Colors.white);
@@ -64,8 +69,8 @@ class _FilterPhotoScreenState extends State<FilterPhotoScreen> {
       builder: (context, color, child) {
         return Image.file(
           File(widget.imagePath),
-          color: color.withOpacity(0.5),
-          colorBlendMode: BlendMode.color,
+          color: color.withOpacity(0.3),
+          colorBlendMode: BlendMode.overlay,
           fit: BoxFit.cover,
         );
       },
